@@ -3,6 +3,13 @@
 All notable changes to Aegis-Seal are recorded here. Versions follow the
 `Cargo.toml` version of the crate.
 
+## [0.4.1]
+
+- **Security:** upgrade `ed25519-dalek` 2.2 -> 3.0 (pulls `curve25519-dalek` >= 5.1.0),
+  addressing RUSTSEC-2026-0620 (AVX-512 scalar multiplication bug).
+- Key generation now draws a 32-byte seed from the OS RNG and scrubs it after use.
+- CI: added a `cargo audit` job.
+
 ## [0.4.0] — Unreleased
 
 - **External checkpoints for the audit ledger.**

@@ -1,6 +1,6 @@
 [package]
 name = "aegis-seal"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 description = "Ed25519 signing, hash-chained audit ledger, and secret/entropy scanning in safe Rust"
 license = "MIT OR Apache-2.0"
@@ -14,7 +14,7 @@ name = "aegis-seal"
 path = "src/main.rs"
 
 [dependencies]
-ed25519-dalek = { version = "2", features = ["rand_core"] }
+ed25519-dalek = { version = "3.0.0", features = ["rand_core"] }
 rand = "0.8"
 sha2 = "0.10"
 subtle = "2"
