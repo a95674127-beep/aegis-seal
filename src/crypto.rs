@@ -1,6 +1,6 @@
 use crate::AegisError;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
-use rand::{rngs::OsRng, RngCore};
+use rand::Rng;
 use sha2::{Digest, Sha256};
 use std::fs::File;
 use std::io::{BufReader, Read};
@@ -21,7 +21,7 @@ impl SealedSigningKey {
     /// Generates a new cryptographically secure Ed25519 keypair from OS entropy.
     pub fn generate() -> (Self, VerifyingKey) {
         let mut seed = [0u8; 32];
-        OsRng.fill_bytes(&mut seed);
+        rand::rng().fill_bytes(&mut seed);
         let signing_key = SigningKey::from_bytes(&seed);
         seed.zeroize();
         let verifying_key = signing_key.verifying_key();
